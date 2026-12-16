@@ -1,4 +1,4 @@
-const C='kru-v5',F=['./','index.html','app.js','words.js','words2.js','words3.js','words4.js','words5.js','manifest.json','icon.svg'];
+const C='kru-v6',F=['./','index.html','app.js','words.js','words2.js','words3.js','words4.js','words5.js','words6.js','manifest.json','icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x))))));
 self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));
